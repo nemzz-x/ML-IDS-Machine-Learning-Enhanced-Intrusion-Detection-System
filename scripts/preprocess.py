@@ -18,17 +18,17 @@ try:
     df = df.dropna()
     print(f"✅ After dropping NA, dataset has {df.shape[0]} rows")
 
-    # === Step 5: Check and encode 'Label' ===
-    if 'Label' not in df.columns:
-        raise ValueError("❌ 'Label' column not found in dataset after cleaning.")
+    # === Step 5: Check and encode 'Attack_Binary' ===
+    if 'Attack_Binary' not in df.columns:
+        raise ValueError("❌ 'Attack_Binary' column not found in dataset after cleaning.")
 
     le = LabelEncoder()
-    df['Label'] = le.fit_transform(df['Label'])
+    df['Attack_Binary'] = le.fit_transform(df['Attack_Binary'])
     print(f"✅ Encoded labels: {list(le.classes_)}")
 
     # === Step 6: Split and Save ===
-    X = df.drop(columns=['Label'])
-    y = df['Label']
+    X = df.drop(columns=['Attack_Binary'])
+    y = df['Attack_Binary']
 
     os.makedirs('../datasets', exist_ok=True)
     X.to_csv('../datasets/X.csv', index=False)

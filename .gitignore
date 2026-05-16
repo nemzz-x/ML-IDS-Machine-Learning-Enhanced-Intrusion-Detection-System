@@ -1,0 +1,6 @@
+# Large datasets - do not commit
+datasets/cicids2017.csv
+datasets/cicids2017_binary_balanced.csv
+datasets/X.csv
+datasets/*.csv
+models/*.joblib
